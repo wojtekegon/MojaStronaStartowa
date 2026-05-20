@@ -1,0 +1,344 @@
+﻿@page
+@using MojaStronaStartowa.Pages
+@model IndexModel
+@{
+    ViewData["Title"] = "Centrum Dowodzenia";
+}
+
+<style>
+    body {
+        background-color: #f4f7f6;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Główny kontener centrujący całą zawartość strony */
+    .glowny-kontener {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* RESPONSYWNA SIATKA DLA 8 TABEL */
+    .sztywna-siatka-4x4 {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important; /* 4 kolumny dla dużych ekranów */
+        gap: 25px !important;
+        width: 100% !important;
+        margin-top: 30px !important;
+        margin-bottom: 40px !important;
+    }
+
+    /* RWD: Ekrany średnie (Tablety) -> układ 2x4 */
+    @@media (max-width: 1200px) {
+        .sztywna-siatka-4x4 {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+    }
+    /* RWD: Ekrany małe (Smartfony) -> układ 1x8 (pionowy) */
+    @@media (max-width: 768px) {
+        .sztywna-siatka-4x4 {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    /* OGÓLNY STYL KARTY Z OBRAMOWANIEM */
+    .category-card {
+        background-color: #ffffff;
+        border-radius: 12px !important;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.04) !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+        }
+
+        /* ABSOLUTNE WYMUSZENIE WYCENTROWANIA DLA NAGŁÓWKÓW */
+        .category-card .card-header {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center !important;
+            width: 100% !important;
+        }
+
+    /* OGRANICZENIE DO 10 POZYCJI I WŁASNY SCROLLBAR */
+    .scrollable-body {
+        max-height: 490px; /* Wysokość idealnie odmierzona na ok. 10 linków */
+        overflow-y: auto !important; /* Włącza przewijanie pionowe gdy jest > 10 pozycji */
+        overflow-x: hidden;
+    }
+
+        /* Styl paska przewijania (scrollbar), aby wyglądał nowocześnie */
+        .scrollable-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .scrollable-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .scrollable-body::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+            .scrollable-body::-webkit-scrollbar-thumb:hover {
+                background: #a8a8a8;
+            }
+
+    /* DEDYKOWANE OBRAMOWANIA DLA KAŻDEJ Z 8 KATEGORII */
+    .border-dron {
+        border: 2px solid #0d6efd !important;
+    }
+
+    .border-banki {
+        border: 2px solid #198754 !important;
+    }
+
+    .border-praca {
+        border: 2px solid #212529 !important;
+    }
+
+    .border-dom {
+        border: 2px solid #ffc107 !important;
+    }
+
+    .border-codzienne {
+        border: 2px solid #0dcaf0 !important;
+    }
+
+    .border-zakupy {
+        border: 2px solid #6c757d !important;
+    }
+
+    .border-rozrywka {
+        border: 2px solid #6f42c1 !important;
+    }
+
+    .border-nauka {
+        border: 2px solid #fd7e14 !important;
+    }
+
+    .link-item {
+        transition: background-color 0.2s;
+        border-bottom: 1px solid #f0f0f0 !important;
+    }
+
+        .link-item:last-child {
+            border-bottom: none !important;
+        }
+
+    /* CENTROWANA WYSZUKIWARKA */
+    .search-box {
+        max-width: 600px;
+        margin: 0 auto;
+        border-radius: 30px;
+        padding-left: 20px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        border: 1px solid #ced4da;
+    }
+
+        .search-box:focus {
+            box-shadow: 0 3px 10px rgba(13, 110, 253, 0.2);
+        }
+</style>
+
+<div class="glowny-kontener mt-5">
+    <!-- NAGŁÓWEK STRONY -->
+    <h1 class="text-center mb-4 fw-bold text-dark text-uppercase tracking-wide">🚀 Moje Centrum Dowodzenia</h1>
+
+    <!-- WYSZUKIWARKA -->
+    <div class="text-center mb-5">
+        <input type="text" id="inputWyszukiwarka" class="form-control form-control-lg search-box" placeholder="🔍 Szukaj linku we wszystkich kategoriach..." onkeyup="filtrujLinki()">
+    </div>
+
+    <!-- RESPONSYWNA SIATKA Z 8 KATEGORIAMI -->
+    <div class="sztywna-siatka-4x4">
+
+        <!-- 1. DRON -->
+        <div class="category-card border-dron">
+            <div class="card-header bg-primary text-white py-3 fw-bold fs-5">🚀 DRON</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiDron)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold text-primary nazwa-linku">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. BANKI -->
+        <div class="category-card border-banki">
+            <div class="card-header bg-success text-white py-3 fw-bold fs-5">💰 BANKI</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiBanki)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold text-success nazwa-linku">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PRACA -->
+        <div class="category-card border-praca">
+            <div class="card-header bg-dark text-white py-3 fw-bold fs-5">💼 PRACA</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiPraca)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold text-dark nazwa-linku">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. DOM -->
+        <div class="category-card border-dom">
+            <div class="card-header bg-warning text-dark py-3 fw-bold fs-5">🏠 DOM</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiDom)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold text-warning nazwa-linku">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. CODZIENNE -->
+        <div class="category-card border-codzienne">
+            <div class="card-header bg-info text-dark py-3 fw-bold fs-5">📅 CODZIENNE</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiCodzienne)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold text-info nazwa-linku">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. ZAKUPY -->
+        <div class="category-card border-zakupy">
+            <div class="card-header bg-secondary text-white py-3 fw-bold fs-5">🛒 ZAKUPY</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiZakupy)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold text-secondary nazwa-linku">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. ROZRYWKA -->
+        <div class="category-card border-rozrywka">
+            <div class="card-header text-white py-3 fw-bold fs-5" style="background-color: #6f42c1;">🎬 ROZRYWKA</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiRozrywka)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold nazwa-linku" style="color: #6f42c1;">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. NAUKA -->
+        <div class="category-card border-nauka">
+            <div class="card-header text-white py-3 fw-bold fs-5" style="background-color: #fd7e14;">🎓 NAUKA</div>
+            <div class="card-body p-0 scrollable-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var link in Model.LinkiNauka)
+                    {
+                        <a href="@link.AdresStrony" target="_blank" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center link-item">
+                            <div class="fw-semibold nazwa-linku" style="color: #fd7e14;">@link.NazwaStrony</div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PANEL ADMINISTRATORA (WYCENTROWANY) -->
+    <div class="card mt-5 shadow-sm border-0 mx-auto" style="max-width: 850px; margin-bottom: 60px; border-radius: 12px; overflow: hidden;">
+        <div class="card-header bg-dark text-white fw-bold py-3 text-center"><i class="bi bi-sliders me-2"></i>Panel Administratora - Dodaj nowy adres</div>
+        <div class="card-body bg-white p-4">
+            <form method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-secondary">Nazwa strony</label>
+                        <input type="text" asp-for="NowaNazwa" class="form-control py-2" placeholder="np. Wikipedia" required />
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label fw-semibold text-secondary">Adres URL</label>
+                        <input type="text" asp-for="NowyAdres" class="form-control py-2" placeholder="np. wikipedia.org" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold text-secondary">Kategoria</label>
+                        <select asp-for="WybranaKategoria" class="form-select py-2" required>
+                            <option value="Dron">Dron</option>
+                            <option value="Banki">Banki</option>
+                            <option value="Praca">Praca</option>
+                            <option value="Dom">Dom</option>
+                            <option value="Codzienne">Codzienne</option>
+                            <option value="Zakupy">Zakupy</option>
+                            <option value="Rozrywka">Rozrywka</option>
+                            <option value="Nauka">Nauka</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-dark px-5 py-2 fw-bold rounded-pill"><i class="bi bi-plus-circle-fill me-2"></i>Dodaj do bazy danych</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filtrujLinki() {
+        var input = document.getElementById("inputWyszukiwarka");
+        var filter = input.value.toLowerCase();
+        var linki = document.getElementsByClassName("link-item");
+
+        for (var i = 0; i < linki.length; i++) {
+            var nazwaElement = linki[i].getElementsByClassName("nazwa-linku")[0];
+            if (nazwaElement) {
+                var tekst = nazwaElement.textContent || nazwaElement.innerText;
+                if (tekst.toLowerCase().indexOf(filter) > -1) {
+                    linki[i].style.setProperty("display", "flex", "important");
+                } else {
+                    linki[i].style.setProperty("display", "none", "important");
+                }
+            }
+        }
+    }
+</script>
+
+<!-- Ikony Bootstrap -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
